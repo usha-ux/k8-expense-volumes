@@ -11,43 +11,43 @@ kind: Deployment
 metadata:
   name: backend
   namespace: expense
+  # labels of deployment resource
   labels:
     app: backend
     tier: backend
-    purpose: expense
+    project: expense
 spec:
   replicas: 1
   selector:
     matchLabels:
       app: backend
       tier: backend
-      purpose: expense
+      project: expense
   template:
     metadata:
       labels:
         app: backend
         tier: backend
-        purpose: expense
+        project: expense
     spec:
       containers:
       - name: nginx
-        image: usha43/backend:1.0.0
+        image: joindevops/backend:1.0.0
         envFrom:
-         - configMapRef:
-             name: backend  
+        - configMapRef:
+            name: backend
 ---
 kind: Service
 apiVersion: v1
-metadata: 
+metadata:
   name: backend
   namespace: expense
 spec:
-  selector:
+  selector: # labels are used as selectors
     app: backend
     tier: backend
-    purpose: expense
+    project: expense
   ports:
   - protocol: TCP
-    port: 8080
+    port: 8080 # service port
     targetPort: 8080
-     
