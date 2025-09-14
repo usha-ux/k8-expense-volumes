@@ -14,9 +14,9 @@ spec:
     project: expense
     tier: db
   ports:
-    protocol: TCP
-    port: 3306
-    targetPort: 3306  
+    - protocol: TCP
+      port: 3306
+      targetPort: 3306  
 ---
 
 apiVersion: apps/v1
